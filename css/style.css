@@ -484,3 +484,19 @@ body.is-dragging .panel,body.is-dragging .tray{pointer-events:none !important}
   .site-nav a{flex:0 0 auto;white-space:nowrap;padding:3px 8px;font-size:12px}
   .site-nav a canvas{width:16px;height:16px}
 }
+
+/* ===== Desktop footer + header + images (added) ===== */
+@media (min-width:701px){
+  .site-footer.slimfoot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;white-space:nowrap;min-height:0;height:36px;box-sizing:border-box;margin:0;padding:0 16px;font-size:13px;line-height:1.2;border-top-width:1px;text-align:center}
+  .site-footer.slimfoot img{width:auto;height:20px;border-radius:4px;flex:none}
+  .site-footer.slimfoot span+span{padding-inline-start:12px;border-inline-start:1px solid rgba(255,255,255,.35)}
+}
+@media (min-width:801px) and (max-width:1366px){
+  .site-header{flex-wrap:nowrap;gap:8px;padding:6px 12px;align-items:center}
+  .site-header .logo{height:38px}
+  .brand{flex:0 0 auto}.brand b{font-size:15px;white-space:nowrap}.brand span,.site-header .pill,.site-header .sp{display:none}
+  .site-nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{flex:0 0 auto;white-space:nowrap;padding:4px 10px;font-size:13px}
+}
+@media (min-width:801px){ .choice{font-size:15px} }
