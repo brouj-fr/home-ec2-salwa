@@ -125,12 +125,12 @@
     if (!n || n.type === "center") {
       var lis = M.nodes.filter(function (q) { return q.type === "lesson"; }).map(function (q) { return '<li><button type="button" data-go="' + q.id + '">' + esc(q.title) + ' <span>ص ' + esc(q.page) + "</span></button></li>"; }).join("");
       return '<div class="mm-dh">' + (art() ? art().html("badge:" + M.byid.c.ic, "mm-dbadge") : "") + '<div><span class="mm-tag">الوحدة</span><h3>' + esc(u.title) + "</h3></div></div>" +
-        '<p class="mm-take">' + esc(u.sub) + "</p><p class=\"mm-hint\">اضغطي على أي فرع في الخريطة لعرض الفكرة الرئيسة ورقم صفحة الكتاب.</p><ul class=\"mm-list\">" + lis + "</ul>";
+        '<p class="mm-take">' + esc(u.sub) + "</p><p class=\"mm-hint\">اضغط على أي فرع في الخريطة لعرض الفكرة الرئيسة ورقم صفحة الكتاب.</p><ul class=\"mm-list\">" + lis + "</ul>";
     }
     var L = n.lesson, goals = "";
     if (n.type === "lesson" && n.goals.length) goals = '<h4>أهداف الدرس</h4><ul class="mm-goals">' + n.goals.slice(0, 3).map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>";
-    var acts = '<a class="btn terra" href="#lesson/' + L.id + '">افتحي الدرس</a><a class="btn sage" href="#book/' + n.pdf + '">افتحي صفحة الكتاب (ص ' + n.page + ")</a>";
-    if (n.type === "recipe") acts = '<a class="btn terra" href="#sim/' + n.recipe.id + '/1">جرّبي الوصفة في المحاكاة</a>' + acts;
+    var acts = '<a class="btn terra" href="#lesson/' + L.id + '">افتح الدرس</a><a class="btn sage" href="#book/' + n.pdf + '">افتح صفحة الكتاب (ص ' + n.page + ")</a>";
+    if (n.type === "recipe") acts = '<a class="btn terra" href="#sim/' + n.recipe.id + '/1">جرّب الوصفة في المحاكاة</a>' + acts;
     return '<div class="mm-dh">' + icon(n.ic, "mm-dic") + '<div><span class="mm-tag ' + n.type + '">' + tag(n) + "</span><h3>" + esc(n.title) + "</h3></div></div>" +
       '<p class="mm-meta">' + esc(L.title) + " · ص " + esc(n.type === "lesson" ? n.page : n.page) + "</p>" +
       (n.text ? '<div class="mm-take"><b>الفكرة الرئيسة</b>' + esc(n.text) + "</div>" : "") + goals +

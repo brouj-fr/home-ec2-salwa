@@ -342,114 +342,6 @@
   ];
   function artFor(text, def) { text = String(text || ""); for (var i = 0; i < KEYS.length; i++) if (text.indexOf(KEYS[i][0]) >= 0) return KEYS[i][1]; return def || "potSoup"; }
 
-  /* ---------- صور مرسومة جاهزة (خرائط / ألعاب / دروس فقط؛ المحاكاة تبقى كما هي) ---------- */
-  var ART_BASE = "assets/art/";
-  var SCENE_SRC = {
-    u1: ART_BASE + "scenes/u1.webp",
-    u2: ART_BASE + "scenes/u2.webp",
-    u3: ART_BASE + "scenes/u3.webp",
-    u4: ART_BASE + "scenes/u4.webp",
-    u5: ART_BASE + "scenes/u5.webp",
-    maps: ART_BASE + "scenes/maps.webp",
-    "game-sort": ART_BASE + "scenes/game-sort.webp",
-    "game-meat": ART_BASE + "scenes/game-meat.webp",
-    "game-grain": ART_BASE + "scenes/game-grain.webp",
-    "game-soup": ART_BASE + "scenes/game-soup.webp"
-  };
-  var ICON_SRC = {
-    plate: "plate", flask: "flask", cups: "cups", spices: "spices", vegBasket: "vegBasket", steak: "steak",
-    grains: "grains", milk: "milk", eggs: "eggs", potSoup: "potSoup", saucepan: "saucepan", kofta: "kofta",
-    skillet: "skillet", chicken: "chicken", bowl: "bowl", legumes: "legumes", wheat: "wheat", lemon: "lemon",
-    fruits: "fruits", milkGlass: "milkGlass", cheese: "cheese", friedEgg: "friedEgg", spinach: "spinach",
-    parsley: "parsley", carrot: "carrot", beet: "beet", potato: "potato", tomato: "tomato", cucumber: "cucumber",
-    apple: "apple", orange: "orange", strawberry: "strawberry", mindmap: "mindmap",
-    "bowl:soup": "bowl_soup", "bowl:lentilRed": "bowl_lentilRed", "bowl:pea": "bowl_pea", "bowl:maadas": "bowl_maadas"
-  };
-  var STAGE_SCENE = {
-    steak: "game-meat", kofta: "game-meat", skillet: "game-meat", chicken: "game-meat",
-    potSoup: "game-soup", saucepan: "game-soup", bowl: "game-soup",
-    grains: "game-grain", wheat: "game-grain", legumes: "game-grain",
-    vegBasket: "game-sort", fruits: "game-sort", apple: "game-sort", orange: "game-sort", strawberry: "game-sort",
-    spinach: "game-sort", parsley: "game-sort", carrot: "game-sort", beet: "game-sort", potato: "game-sort",
-    tomato: "game-sort", cucumber: "game-sort", lemon: "game-sort",
-    milk: "u4", eggs: "u4", cheese: "u4", friedEgg: "u4", milkGlass: "u4",
-    plate: "u1", flask: "u1", cups: "u2", spices: "u2", mindmap: "maps"
-  };
-  var SKIP_CLS = " nav-ic rp-ic ws-art ws-medal ";
-  var _imgCache = {}, _imgQ = {}, _hydT = null;
-  function iconPath(name, arg) {
-    var key = arg ? name + ":" + arg : name, file = ICON_SRC[key] || ICON_SRC[name];
-    return file ? ART_BASE + "icons/" + file + ".webp" : null;
-  }
-  function skipImg(cv) {
-    var c = " " + (cv.className || "") + " ";
-    for (var i = 0, parts = SKIP_CLS.trim().split(" "); i < parts.length; i++) {
-      if (c.indexOf(" " + parts[i] + " ") >= 0) return true;
-    }
-    return false;
-  }
-  function loadImg(src, cb) {
-    if (!src) return null;
-    var hit = _imgCache[src];
-    if (hit && hit.complete && hit.naturalWidth) { if (cb) cb(hit); return hit; }
-    if (_imgQ[src]) { if (cb) _imgQ[src].push(cb); return null; }
-    var im = new Image();
-    _imgQ[src] = cb ? [cb] : [];
-    im.onload = function () {
-      _imgCache[src] = im;
-      var q = _imgQ[src] || []; _imgQ[src] = null;
-      for (var i = 0; i < q.length; i++) q[i](im);
-      clearTimeout(_hydT);
-      _hydT = setTimeout(function () { hydrate(document); }, 40);
-    };
-    im.onerror = function () { _imgQ[src] = null; };
-    im.src = src;
-    return null;
-  }
-  var SCENE_FY = { u1: 0.7, u2: 0.7, u3: 0.68, u4: 0.7, u5: 0.55, maps: 0.86,
-    "game-sort": 0.8, "game-meat": 0.52, "game-grain": 0.7, "game-soup": 0.55 };
-  function drawCover(g, im, w, h, fy) {
-    var ir = im.naturalWidth / im.naturalHeight, r = w / h, sx, sy, sw, sh;
-    if (fy == null) fy = (r >= 2.3) ? 0.75 : 0.62;
-    if (ir > r) { sh = im.naturalHeight; sw = sh * r; sx = (im.naturalWidth - sw) / 2; sy = 0; }
-    else { sw = im.naturalWidth; sh = sw / r; sx = 0; sy = Math.max(0, (im.naturalHeight - sh) * fy); }
-    g.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
-  }
-  function drawIcon(g, im, w, h) {
-    var inset = 0.08, sx = im.naturalWidth * inset, sy = im.naturalHeight * inset;
-    var sw = im.naturalWidth * (1 - 2 * inset), sh = im.naturalHeight * (1 - 2 * inset);
-    g.save();
-    g.beginPath();
-    g.arc(w / 2, h / 2, Math.min(w, h) / 2 - 0.4, 0, Math.PI * 2);
-    g.closePath();
-    g.clip();
-    g.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
-    g.restore();
-  }
-  function paintWithImage(cv, g, w, h, kind, name, arg) {
-    if (skipImg(cv)) return false;
-    var src = null, asIcon = false;
-    if (kind === "scene") src = SCENE_SRC[name] || null;
-    else if (kind === "stage") {
-      src = SCENE_SRC[STAGE_SCENE[name] || ""] || iconPath(name, arg);
-    } else if (kind === "badge" || kind === "icon" || kind === "") {
-      src = iconPath(name, arg); asIcon = !!src;
-    }
-    if (!src) return false;
-    var im = loadImg(src);
-    if (!im) return "pending";
-    if (asIcon) drawIcon(g, im, w, h); else drawCover(g, im, w, h, kind === "scene" ? SCENE_FY[name] : SCENE_FY[STAGE_SCENE[name] || ""] );
-    return true;
-  }
-  function preloadArt() {
-    var srcs = [], k;
-    for (k in SCENE_SRC) if (SCENE_SRC.hasOwnProperty(k)) srcs.push(SCENE_SRC[k]);
-    for (k in ICON_SRC) if (ICON_SRC.hasOwnProperty(k)) srcs.push(ART_BASE + "icons/" + ICON_SRC[k] + ".webp");
-    for (k = 0; k < srcs.length; k++) loadImg(srcs[k]);
-  }
-  if (document.readyState === "complete") preloadArt();
-  else window.addEventListener("load", preloadArt);
-
   /* ---------- الرسم داخل عناصر canvas ---------- */
   function paint(cv, opts) {
     var spec = cv.getAttribute("data-art") || "", w = cv.clientWidth, h = cv.clientHeight;
@@ -460,9 +352,6 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
     var parts = spec.split(":"), kind = parts[0], name = parts[1], arg = parts[2];
-    var used = paintWithImage(cv, g, w, h, kind, name, arg);
-    if (used === true) return;
-    if (used === "pending") { cv._pw = cv._ph = cv._spec = null; cv._dpr = null; }
     try {
       if (kind === "scene") {
         /* مساحة افتراضية لا تقل عن 320×200 وتمتد مع شكل الإطار (عريض أو طويل) */

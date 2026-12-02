@@ -1,0 +1,30 @@
+/* إصلاحات واجهة المحاكاة (نسخة 2026-12) */
+
+/* 1) لوحة «وصفات الكتاب»: على الشاشات العريضة تُثبَّت بجانب المشهد بدل أن تغطّي محطة الغسيل */
+@media (min-width: 1100px) {
+  .ks:not(.narrow) .ks-panel { position: relative; top: auto; bottom: auto; right: auto; order: -1; flex: 0 0 330px; width: 330px; box-shadow: none; border-inline-end: 1px solid #E8D7C1; }
+  .ks:not(.narrow) .ks-panel[hidden] { display: none; }
+  .ks:not(.narrow) .ks-shade { display: none; }
+}
+
+/* 2) لوحة التقييم: عمودان على الشاشات العريضة كي تظهر كل البطاقات دون قص، وأزرارها ثابتة أسفلها */
+.ks-eval { display: flex; flex-direction: column; }
+.ks-eval .ev-acts { position: sticky; bottom: -18px; margin-top: auto; padding: 10px 0 2px; background: linear-gradient(180deg, rgba(250,246,240,0), rgba(250,246,240,.97) 28%); }
+@media (min-width: 900px) {
+  .ks:not(.narrow) .ks-eval { width: min(620px, 52%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; grid-auto-rows: min-content; align-content: start; padding: 14px 18px 12px; }
+  .ks:not(.narrow) .ks-eval .ev-col { min-width: 0; }
+  .ks:not(.narrow) .ks-eval .ev-acts { grid-column: 1 / -1; bottom: -12px; }
+  .ks:not(.narrow) .ev-stars { font-size: 26px; }
+  .ks:not(.narrow) .ev-crit li { padding: 4px 0; font-size: 13.5px; }
+  .ks:not(.narrow) .ev-tip { margin-top: 6px; padding: 6px 10px; }
+  .ks:not(.narrow) .ev-tip p { font-size: 13px; line-height: 1.5; }
+  .ks:not(.narrow) .ev-kcal { margin-top: 0; }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .ks:not(.narrow) .ks-eval { top: 8px; bottom: 8px; }
+  .ks:not(.narrow) .ev-h h3 { font-size: 18px; }
+}
+
+/* 3) الجوال: لا حاجة لحجز 56px أسفل الشاشة (المتصفح مستقل ويستخدم dvh) */
+.ks.narrow { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ks .ks-eval[hidden] { display: none !important; }
